@@ -1,31 +1,48 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+owner: arthaops
+repo: arthaops-status
 
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Platform Core API
+    slug: arthaops-api
+    url: https://api.arthaops.com/health
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 3000
+  - name: Public Trust Probe
+    slug: arthaops-trust
+    url: https://api.arthaops.com/api/v1/public/trust
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 3000
+  - name: ArthaOps Console Web App
+    slug: arthaops-console
+    url: https://console.arthaops.com/sign-in
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
+  - name: Marketing Site
+    slug: arthaops-web
+    url: https://arthaops.com
+    expectedStatusCodes:
+      - 200
+    maxResponseTime: 5000
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  cname: status.arthaops.com
+  logoUrl: https://arthaops.com/icon.svg
+  favicon: https://arthaops.com/icon.svg
+  name: ArthaOps Status
+  introTitle: "**ArthaOps** System Status"
+  introMessage: "Independent external monitoring for **ap-south-1 (Mumbai)** production services."
+  theme: light
   navbar:
     - title: Status
       href: /
+    - title: Console
+      href: https://console.arthaops.com/sign-in
+    - title: arthaops.com
+      href: https://arthaops.com
     - title: GitHub
       href: https://github.com/$OWNER/$REPO
 
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
+skipDeleteIssues: false
